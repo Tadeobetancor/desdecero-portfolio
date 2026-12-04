@@ -54,8 +54,7 @@ img{display:block;height:auto;max-width:100%}
 
 /* ======================= HERO ======================= */
 .hero{position:relative;text-align:center;padding-top:calc(clamp(16px,4vw,36px) + env(safe-area-inset-top,0px))}
-.kicker{display:block;color:var(--soft)}
-.logo{position:relative;width:min(54vw,300px);aspect-ratio:640/357;margin:8px auto 0}
+.logo{position:relative;width:min(44vw,260px);aspect-ratio:640/357;margin:4px auto 0}
 .logo img,.logo .ghost{position:absolute;inset:0;width:100%;height:100%}
 
 /* nebulosa: manchas de color difuminadas en el fondo de toda la página. Durante la intro están juntas
@@ -99,13 +98,10 @@ img{display:block;height:auto;max-width:100%}
 [data-eslogan="arriba"] .tape{margin:0 calc(-1 * var(--pad)) 14px;padding:9px 0;border-bottom:1px solid var(--line);color:#C9B8FF;font-size:13px;
   letter-spacing:.06em;text-transform:uppercase;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 [data-eslogan="arriba"] .hero{padding-top:env(safe-area-inset-top,0px)}
-.hero .sub{margin:16px auto 0;color:var(--soft)}
 
 /* después de la intro: el eslogan entra palabra por palabra y al final los celulares.
    Mientras la intro está en pantalla, todo esto queda en pausa (y escondido) */
-.anim .kicker{animation:rise .8s var(--out) .05s both}
 .anim .tape{animation:rise .8s var(--out) .2s both}
-.anim .hero .sub{animation:rise .8s var(--out) .55s both}
 .anim .works{animation:rise 1s var(--out) .7s both}
 .intro-on main,.intro-on main *{animation-play-state:paused!important}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
@@ -125,7 +121,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 /* ======================= TRABAJOS: celulares que se deslizan ======================= */
 .works{position:relative;margin-top:clamp(16px,4vw,30px)}
 /* ancho del celular: entra entero en la pantalla junto con el título y el botón de abajo */
-.rail{--pw:clamp(232px,calc((100svh - 260px) * .5),min(64vw,300px));position:relative;z-index:1;display:flex;align-items:center;gap:clamp(6px,3vw,22px);
+.rail{--pw:clamp(170px,calc((100svh - 322px) / 2.086),min(64vw,300px));position:relative;z-index:1;display:flex;align-items:center;gap:clamp(6px,3vw,22px);
   overflow-x:auto;scroll-snap-type:x mandatory;padding:8px calc((100% + 2 * var(--pad)) / 2 - var(--pw) / 2) 40px;margin-inline:calc(-1 * var(--pad));
   scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .rail::-webkit-scrollbar{display:none}
@@ -143,7 +139,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 .scene .long{position:absolute;left:0;top:0;width:100%;height:auto;will-change:transform}
 .scene .layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .w-info{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;max-width:440px;margin:-30px auto 0}
-.w-arrow{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);transition:opacity .2s}
+.w-arrow{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);transition:opacity .2s}
 .w-arrow svg{width:16px;height:16px}
 .w-arrow:disabled{opacity:.3;cursor:default}
 .w-arrow:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -271,13 +267,11 @@ html.rm *,html.rm *::before,html.rm *::after{animation-duration:.01ms!important;
 <main class="wrap">
   <!-- ======================= HERO ======================= -->
   <section class="hero">
-    <span class="kicker caps">Laboratorio e-commerce</span>
     <div class="logo" id="heroLogo">
       <span class="ghost g1" aria-hidden="true"></span><span class="ghost g2" aria-hidden="true"></span>
       <img src="assets/logo-desdecero.png" alt="desde cero" width="640" height="357">
     </div>
-    <h1 class="tape" id="slogan"><span class="sr">Tu tienda online, lista para vender.</span><span class="track" aria-hidden="true"><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Diseño a medida</span><b aria-hidden="true">✦</b><span>Pensada para el celular</span><b aria-hidden="true">✦</b><span>Pedidos directo a tu WhatsApp</span><b aria-hidden="true">✦</b><span>Landing pages</span><b aria-hidden="true">✦</b><span>Apps a medida</span><b aria-hidden="true">✦</b><span>Hecha desde cero</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Diseño a medida</span><b aria-hidden="true">✦</b><span>Pensada para el celular</span><b aria-hidden="true">✦</b><span>Pedidos directo a tu WhatsApp</span><b aria-hidden="true">✦</b><span>Landing pages</span><b aria-hidden="true">✦</b><span>Apps a medida</span><b aria-hidden="true">✦</b><span>Hecha desde cero</span><b aria-hidden="true">✦</b></span></h1>
-    <p class="sub caps">Tiendas online · Landing pages · Apps</p>
+    <h1 class="tape" id="slogan"><span class="sr">Tu tienda online, lista para vender.</span><span class="track" aria-hidden="true"><span>Laboratorio e-commerce</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Tiendas online</span><b aria-hidden="true">✦</b><span>Diseño a medida</span><b aria-hidden="true">✦</b><span>Pensada para el celular</span><b aria-hidden="true">✦</b><span>Pedidos directo a tu WhatsApp</span><b aria-hidden="true">✦</b><span>Landing pages</span><b aria-hidden="true">✦</b><span>Apps a medida</span><b aria-hidden="true">✦</b><span>Hecha desde cero</span><b aria-hidden="true">✦</b><span>Laboratorio e-commerce</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Tiendas online</span><b aria-hidden="true">✦</b><span>Diseño a medida</span><b aria-hidden="true">✦</b><span>Pensada para el celular</span><b aria-hidden="true">✦</b><span>Pedidos directo a tu WhatsApp</span><b aria-hidden="true">✦</b><span>Landing pages</span><b aria-hidden="true">✦</b><span>Apps a medida</span><b aria-hidden="true">✦</b><span>Hecha desde cero</span><b aria-hidden="true">✦</b></span></h1>
   </section>
 
   <!-- ======================= TRABAJOS: celulares que se deslizan ======================= -->
