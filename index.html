@@ -68,12 +68,14 @@ img{display:block;height:auto;max-width:100%}
 .sky .s3{background:#FF7FD0;left:calc(50% - 22vmin);top:calc(42% - 4vmin);width:36vmin;height:30vmin;opacity:.55;animation-duration:19s}
 .sky .s4{background:#7FF0CF;left:calc(50% - 2vmin);top:calc(42% - 2vmin);width:22vmin;height:20vmin;opacity:.4;animation-duration:15s;animation-direction:alternate-reverse}
 .sky .s5{background:#8F72FF;left:calc(50% - 10vmin);top:calc(42% - 10vmin);width:20vmin;height:20vmin;opacity:0;animation-duration:21s}
-.spread .sky i{filter:blur(80px)}
-.spread .sky .s1{left:-35vw;top:-18vh;width:110vw;height:70vh;opacity:.42}
-.spread .sky .s2{left:40vw;top:8vh;width:95vw;height:55vh;opacity:.34}
-.spread .sky .s3{left:-40vw;top:52vh;width:100vw;height:60vh;opacity:.30}
-.spread .sky .s4{left:50vw;top:68vh;width:80vw;height:50vh;opacity:.22}
-.spread .sky .s5{left:5vw;top:34vh;width:90vw;height:40vh;opacity:.16}
+/* después de la intro: el negro manda; el color queda en las esquinas y da vueltas muy lento */
+.spread .sky i{filter:blur(70px);animation-name:corner;animation-timing-function:ease-in-out}
+.spread .sky .s1{left:-32vw;top:-18vh;width:68vw;height:42vh;opacity:.34;animation-duration:42s}
+.spread .sky .s2{left:66vw;top:-14vh;width:62vw;height:36vh;opacity:.26;animation-duration:50s}
+.spread .sky .s3{left:-34vw;top:80vh;width:66vw;height:40vh;opacity:.22;animation-duration:56s}
+.spread .sky .s4{left:70vw;top:78vh;width:60vw;height:38vh;opacity:.18;animation-duration:46s}
+.spread .sky .s5{opacity:0}
+@keyframes corner{0%{transform:translate(0,0) scale(1)}33%{transform:translate(14%,6%) scale(1.08)}66%{transform:translate(-6%,14%) scale(.94)}100%{transform:translate(8%,-8%) scale(1.04)}}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(5%,-4%) scale(1.06)}100%{transform:translate(-4%,5%) scale(.96)}}
 
 /* glitch del logo cuando la página está quieta: cada 6 s dos copias de color se corren y el logo tiembla */
@@ -82,14 +84,27 @@ img{display:block;height:auto;max-width:100%}
 .logo .g2{background:#5EC8FF;animation:glitchB 6s steps(1,end) 2.2s infinite}
 @keyframes glitchA{0%,80%{opacity:0;transform:none}82%{opacity:1;transform:translate(7px,3px)}85%{opacity:1;transform:translate(-5px,-2px)}88%{opacity:.9;transform:translate(3px,1px)}91%{opacity:.7;transform:translate(-1px,0)}94%,100%{opacity:0;transform:none}}
 @keyframes glitchB{0%,80%{opacity:0;transform:none}82%{opacity:1;transform:translate(-7px,-3px)}85%{opacity:1;transform:translate(5px,2px)}88%{opacity:.9;transform:translate(-3px,-1px)}91%{opacity:.7;transform:translate(1px,0)}94%,100%{opacity:0;transform:none}}
-.hero h1{margin:clamp(14px,4vw,24px) auto 0;font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.05em;white-space:nowrap;width:max-content;max-width:none}
-.hero h1 span{display:inline-block}
+/* eslogan en cinta: el texto pasa de derecha a izquierda sin cortarse (la mitad de la cinta es copia de la otra) */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tape{margin:0;overflow:hidden;white-space:nowrap;font-weight:500;line-height:1}
+.tape .track{display:inline-flex;align-items:center;width:max-content;animation:tape 26s linear infinite}
+.tape .track span,.tape .track b{padding-inline:.6em}
+.tape .track b{font-weight:400;opacity:.7}
+@keyframes tape{to{transform:translateX(-50%)}}
+/* versión "franja": una banda de color, apenas inclinada, que cruza la pantalla entre el título y los celulares */
+[data-eslogan="franja"] .tape{width:calc(100% + 2 * var(--pad) + 40px);margin:clamp(18px,5vw,28px) 0 0 calc(-1 * var(--pad) - 20px);
+  padding:11px 0;transform:rotate(-2.5deg);background:linear-gradient(90deg,#9B7BFF,#5EC8FF);color:#0A0A0B;font-size:17px;letter-spacing:-.01em;
+  box-shadow:0 10px 30px -12px rgba(155,123,255,.7)}
+/* versión "arriba": una línea finita arriba de todo, como pasarela de texto */
+[data-eslogan="arriba"] .tape{margin:0 calc(-1 * var(--pad)) 14px;padding:9px 0;border-bottom:1px solid var(--line);color:#C9B8FF;font-size:13px;
+  letter-spacing:.06em;text-transform:uppercase;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+[data-eslogan="arriba"] .hero{padding-top:env(safe-area-inset-top,0px)}
 .hero .sub{margin:8px auto 0;color:var(--soft)}
 
 /* después de la intro: el eslogan entra palabra por palabra y al final los celulares.
    Mientras la intro está en pantalla, todo esto queda en pausa (y escondido) */
 .anim .kicker{animation:rise .8s var(--out) .05s both}
-.anim .hero h1 span{animation:rise .7s var(--out) both;animation-delay:calc(.1s + var(--i) * .07s)}
+.anim .tape{animation:rise .8s var(--out) .2s both}
 .anim .hero .sub{animation:rise .8s var(--out) .55s both}
 .anim .works{animation:rise 1s var(--out) .7s both}
 .intro-on main,.intro-on main *{animation-play-state:paused}
@@ -112,7 +127,7 @@ main{transition:opacity .7s ease}
 /* ======================= TRABAJOS: celulares que se deslizan ======================= */
 .works{position:relative;margin-top:clamp(16px,4vw,30px)}
 /* ancho del celular: entra entero en la pantalla junto con el título y el botón de abajo */
-.rail{--pw:clamp(150px,calc((100svh - 420px) * .415),min(56vw,260px));position:relative;z-index:1;display:flex;align-items:center;gap:clamp(6px,3vw,22px);
+.rail{--pw:clamp(232px,calc((100svh - 260px) * .5),min(64vw,300px));position:relative;z-index:1;display:flex;align-items:center;gap:clamp(6px,3vw,22px);
   overflow-x:auto;scroll-snap-type:x mandatory;padding:8px calc((100% + 2 * var(--pad)) / 2 - var(--pw) / 2) 40px;margin-inline:calc(-1 * var(--pad));
   scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .rail::-webkit-scrollbar{display:none}
@@ -262,7 +277,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation-duration:.01ms!important;
       <span class="ghost g1" aria-hidden="true"></span><span class="ghost g2" aria-hidden="true"></span>
       <img src="assets/logo-desdecero.png" alt="desde cero" width="640" height="357">
     </div>
-    <h1 id="slogan">Tu tienda online, lista para vender.</h1>
+    <h1 class="tape" id="slogan"><span class="sr">Tu tienda online, lista para vender.</span><span class="track" aria-hidden="true"><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b></span></h1>
     <p class="sub caps">Tiendas online · Landing pages · Apps</p>
   </section>
 
@@ -315,6 +330,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation-duration:.01ms!important;
    CONFIG
    ========================================================= */
 const WHATSAPP = "5491131635898";
+const ESLOGAN = "arriba";                   // eslogan: arriba · franja
 const FONDO = "negro";                      // fondo de la página: negro · aurora · noche · violeta · brasa
 const INTRO_SIEMPRE = true;                  // false = la intro se ve una sola vez por visita
 const RESPETAR_MOVIMIENTO_REDUCIDO = false;  // true = sin animaciones si el sistema las tiene apagadas
@@ -392,7 +408,7 @@ async function scrollScene(img, toTop, r){
   if(!ratio || ratio <= SCREEN) return r.alive;
   const end = -(1 - SCREEN / ratio) * 100;                  // % del alto de la imagen para llegar al final
   const from = toTop ? end : 0, to = toTop ? 0 : end;
-  const ms = Math.max(2600, (ratio - SCREEN) * 1150) * (toTop ? .45 : 1);
+  const ms = Math.max(6000, (ratio - SCREEN) * 2600) * (toTop ? .3 : 1);
   const a = img.animate([{ transform:`translateY(${from}%)` }, { transform:`translateY(${to}%)` }], { duration:ms, easing:"cubic-bezier(.45,0,.35,1)", fill:"forwards" });
   anims.push(a);
   await a.finished.catch(() => {});
@@ -407,7 +423,7 @@ async function play(slide, r){
       scenes.forEach((sc,j) => sc.classList.toggle("cur", j === k));
       if(!await pause(k ? 900 : 1400, r)) return;
       if(!await scrollScene(img, false, r)) return;
-      if(!await pause(1100, r)) return;
+      if(!await pause(1800, r)) return;
       if(scenes.length === 1){ if(!await scrollScene(img, true, r)) return; if(!await pause(600, r)) return; }
     }
   }
@@ -481,18 +497,9 @@ $("#quote").addEventListener("submit", e => e.preventDefault());
 $("#send").addEventListener("click", updateQuote);   // por las dudas: arma el mensaje de nuevo justo al tocar
 
 /* ======================= entrada ======================= */
-// el eslogan entra palabra por palabra
-const slogan = $("#slogan");
-slogan.innerHTML = slogan.textContent.split(" ").map((w,i) => `<span style="--i:${i}">${esc(w)}</span>`).join(" ");
-// siempre en una línea: la letra se agranda o achica para ocupar el ancho (máximo 34 px)
-function fitSlogan(){
-  slogan.style.fontSize = "34px";
-  const room = slogan.parentElement.clientWidth - 8;
-  if(slogan.scrollWidth > room) slogan.style.fontSize = Math.max(17, 34 * room / slogan.scrollWidth) + "px";
-}
-fitSlogan();
-addEventListener("resize", fitSlogan);
-document.fonts && document.fonts.ready.then(fitSlogan);
+// eslogan: "franja" (banda de color entre el título y los celulares) o "arriba" (línea finita arriba de todo)
+html.dataset.eslogan = new URLSearchParams(location.search).get("eslogan") || ESLOGAN;
+if(html.dataset.eslogan === "arriba") $(".hero").prepend($("#slogan"));
 if(!reduce) html.classList.add("anim");
 
 /* ======================= INTRO ======================= */
