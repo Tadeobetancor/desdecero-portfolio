@@ -55,26 +55,26 @@ img{display:block;height:auto;max-width:100%}
 /* ======================= HERO ======================= */
 .hero{position:relative;text-align:center;padding-top:calc(clamp(16px,4vw,36px) + env(safe-area-inset-top,0px))}
 .kicker{display:block;color:var(--soft)}
-.logo{position:relative;width:min(54vw,300px);aspect-ratio:640/357;margin:clamp(12px,3vw,20px) auto 0}
+.logo{position:relative;width:min(54vw,300px);aspect-ratio:640/357;margin:8px auto 0}
 .logo img,.logo .ghost{position:absolute;inset:0;width:100%;height:100%}
 
 /* nebulosa: manchas de color difuminadas en el fondo de toda la página. Durante la intro están juntas
    detrás del logo; cuando el logo sube, se abren y se reparten por toda la pantalla (y quedan moviéndose despacio) */
-.sky i{position:absolute;display:block;border-radius:50%;filter:blur(48px);
-  transition:left 2.2s cubic-bezier(.6,0,.2,1),top 2.2s cubic-bezier(.6,0,.2,1),width 2.2s cubic-bezier(.6,0,.2,1),height 2.2s cubic-bezier(.6,0,.2,1),opacity 2s ease,filter 2.2s ease;
-  animation:drift 14s ease-in-out infinite alternate}
+.sky i{position:absolute;display:block;border-radius:50%;filter:blur(48px);will-change:transform,opacity;
+  transition:opacity 1.6s ease;animation:drift 14s ease-in-out infinite alternate}
 .sky .s1{background:#8F72FF;left:calc(50% - 25vmin);top:calc(42% - 24vmin);width:40vmin;height:40vmin;opacity:.75}
 .sky .s2{background:#55B8FF;left:calc(50% - 8vmin);top:calc(42% - 20vmin);width:34vmin;height:34vmin;opacity:.65;animation-duration:17s;animation-direction:alternate-reverse}
 .sky .s3{background:#FF7FD0;left:calc(50% - 22vmin);top:calc(42% - 4vmin);width:36vmin;height:30vmin;opacity:.55;animation-duration:19s}
 .sky .s4{background:#7FF0CF;left:calc(50% - 2vmin);top:calc(42% - 2vmin);width:22vmin;height:20vmin;opacity:.4;animation-duration:15s;animation-direction:alternate-reverse}
 .sky .s5{background:#8F72FF;left:calc(50% - 10vmin);top:calc(42% - 10vmin);width:20vmin;height:20vmin;opacity:0;animation-duration:21s}
 /* después de la intro: el negro manda; el color queda en las esquinas y da vueltas muy lento */
-.spread .sky i{filter:blur(70px);animation-name:corner;animation-timing-function:ease-in-out}
-.spread .sky .s1{left:-32vw;top:-18vh;width:68vw;height:42vh;opacity:.34;animation-duration:42s}
-.spread .sky .s2{left:66vw;top:-14vh;width:62vw;height:36vh;opacity:.26;animation-duration:50s}
-.spread .sky .s3{left:-34vw;top:80vh;width:66vw;height:40vh;opacity:.22;animation-duration:56s}
-.spread .sky .s4{left:70vw;top:78vh;width:60vw;height:38vh;opacity:.18;animation-duration:46s}
-.spread .sky .s5{opacity:0}
+.sky .c1,.sky .c2,.sky .c3,.sky .c4{filter:blur(70px);opacity:0;transition:opacity 2.4s ease .3s;animation:corner 44s ease-in-out infinite alternate}
+.sky .c1{background:#8F72FF;left:-32vw;top:-18vh;width:68vw;height:42vh}
+.sky .c2{background:#55B8FF;left:66vw;top:-14vh;width:62vw;height:36vh;animation-duration:50s}
+.sky .c3{background:#FF7FD0;left:-34vw;top:80vh;width:66vw;height:40vh;animation-duration:56s}
+.sky .c4{background:#7FF0CF;left:70vw;top:78vh;width:60vw;height:38vh;animation-duration:46s}
+.spread .sky .s1,.spread .sky .s2,.spread .sky .s3,.spread .sky .s4,.spread .sky .s5{opacity:0}
+.spread .sky .c1{opacity:.34}.spread .sky .c2{opacity:.26}.spread .sky .c3{opacity:.22}.spread .sky .c4{opacity:.18}
 @keyframes corner{0%{transform:translate(0,0) scale(1)}33%{transform:translate(14%,6%) scale(1.08)}66%{transform:translate(-6%,14%) scale(.94)}100%{transform:translate(8%,-8%) scale(1.04)}}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(5%,-4%) scale(1.06)}100%{transform:translate(-4%,5%) scale(.96)}}
 
@@ -87,7 +87,7 @@ img{display:block;height:auto;max-width:100%}
 /* eslogan en cinta: el texto pasa de derecha a izquierda sin cortarse (la mitad de la cinta es copia de la otra) */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tape{margin:0;overflow:hidden;white-space:nowrap;font-weight:500;line-height:1}
-.tape .track{display:inline-flex;align-items:center;width:max-content;animation:tape 26s linear infinite}
+.tape .track{display:inline-flex;align-items:center;width:max-content;animation:tape 60s linear infinite}
 .tape .track span,.tape .track b{padding-inline:.6em}
 .tape .track b{font-weight:400;opacity:.7}
 @keyframes tape{to{transform:translateX(-50%)}}
@@ -99,7 +99,7 @@ img{display:block;height:auto;max-width:100%}
 [data-eslogan="arriba"] .tape{margin:0 calc(-1 * var(--pad)) 14px;padding:9px 0;border-bottom:1px solid var(--line);color:#C9B8FF;font-size:13px;
   letter-spacing:.06em;text-transform:uppercase;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 [data-eslogan="arriba"] .hero{padding-top:env(safe-area-inset-top,0px)}
-.hero .sub{margin:8px auto 0;color:var(--soft)}
+.hero .sub{margin:16px auto 0;color:var(--soft)}
 
 /* después de la intro: el eslogan entra palabra por palabra y al final los celulares.
    Mientras la intro está en pantalla, todo esto queda en pausa (y escondido) */
@@ -107,7 +107,7 @@ img{display:block;height:auto;max-width:100%}
 .anim .tape{animation:rise .8s var(--out) .2s both}
 .anim .hero .sub{animation:rise .8s var(--out) .55s both}
 .anim .works{animation:rise 1s var(--out) .7s both}
-.intro-on main,.intro-on main *{animation-play-state:paused}
+.intro-on main,.intro-on main *{animation-play-state:paused!important}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 
 /* ======================= INTRO: el logo se pinta a pincel en el medio y después viaja arriba ======================= */
@@ -115,8 +115,6 @@ html.intro-on,html.intro-on body{overflow:hidden}
 .intro-on .logo{opacity:0}
 #intro{position:fixed;inset:0;z-index:250}
 .curtain{position:absolute;inset:0}
-main{transition:opacity .7s ease}
-.intro-on main{opacity:0}
 #intro.lift .curtain{opacity:0}
 .intro-center{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;pointer-events:none;padding-inline:16px;padding-bottom:min(10vh,90px)}
 .paint-logo{position:relative;width:min(74vw,460px);transform-origin:0 0;will-change:transform}
@@ -151,8 +149,9 @@ main{transition:opacity .7s ease}
 .w-arrow:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .w-text{text-align:center;min-width:0}
 .w-text h3{margin:0;font-weight:500;font-size:23px;line-height:1.1;letter-spacing:-.04em}
-.w-text a{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
-.w-text a svg{width:15px;height:15px;color:var(--soft);transition:color .2s,transform .2s}
+.w-text a{position:relative;display:inline-block;text-decoration:none}
+/* la flechita cuelga a la derecha: el nombre queda centrado justo debajo del celular */
+.w-text a svg{position:absolute;left:100%;top:50%;margin:-7px 0 0 6px;width:15px;height:15px;color:var(--soft);transition:color .2s,transform .2s}
 .w-text a:hover svg{color:var(--ink);transform:translate(2px,-2px)}
 
 main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
@@ -241,7 +240,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation-duration:.01ms!important;
 <script>document.documentElement.classList.add("intro-on")</script>
 </head>
 <body>
-<div class="bgfx" aria-hidden="true"><div class="sky"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i></div></div>
+<div class="bgfx" aria-hidden="true"><div class="sky"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div></div>
 
 <!-- ======================= INTRO ======================= -->
 <div id="intro" aria-hidden="true">
@@ -277,7 +276,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation-duration:.01ms!important;
       <span class="ghost g1" aria-hidden="true"></span><span class="ghost g2" aria-hidden="true"></span>
       <img src="assets/logo-desdecero.png" alt="desde cero" width="640" height="357">
     </div>
-    <h1 class="tape" id="slogan"><span class="sr">Tu tienda online, lista para vender.</span><span class="track" aria-hidden="true"><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b></span></h1>
+    <h1 class="tape" id="slogan"><span class="sr">Tu tienda online, lista para vender.</span><span class="track" aria-hidden="true"><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Diseño a medida</span><b aria-hidden="true">✦</b><span>Pensada para el celular</span><b aria-hidden="true">✦</b><span>Pedidos directo a tu WhatsApp</span><b aria-hidden="true">✦</b><span>Landing pages</span><b aria-hidden="true">✦</b><span>Apps a medida</span><b aria-hidden="true">✦</b><span>Hecha desde cero</span><b aria-hidden="true">✦</b><span>Tu tienda online, lista para vender.</span><b aria-hidden="true">✦</b><span>Diseño a medida</span><b aria-hidden="true">✦</b><span>Pensada para el celular</span><b aria-hidden="true">✦</b><span>Pedidos directo a tu WhatsApp</span><b aria-hidden="true">✦</b><span>Landing pages</span><b aria-hidden="true">✦</b><span>Apps a medida</span><b aria-hidden="true">✦</b><span>Hecha desde cero</span><b aria-hidden="true">✦</b></span></h1>
     <p class="sub caps">Tiendas online · Landing pages · Apps</p>
   </section>
 
@@ -376,7 +375,7 @@ rail.innerHTML = PROJECTS.map((p,i) => `
   <a class="slide" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Abrir ${esc(p.name)}">
     <div class="phone"><div class="screen">
       ${p.scenes.map((sc,k) => `<div class="scene${k ? "" : " cur"}"${k ? ' aria-hidden="true"' : ""}>
-        <img class="long" src="${esc(sc.long)}" alt="${k ? "" : esc(p.name) + " en el celular"}" width="540">
+        <img class="long" decoding="async" src="${esc(sc.long)}" alt="${k ? "" : esc(p.name) + " en el celular"}" width="540">
         <img class="layer" src="${esc(sc.layer)}" alt="" width="540" height="1169">
       </div>`).join("")}
     </div></div>
@@ -535,6 +534,7 @@ function runIntro(){
   addEventListener("keydown", function k(e){ if(["Enter"," ","Escape"].includes(e.key)){ removeEventListener("keydown", k); leave(); } });
 }
 runIntro();
+$$(".scene img").forEach(im => im.decode && im.decode().catch(() => {}));
 </script>
 </body>
 </html>
